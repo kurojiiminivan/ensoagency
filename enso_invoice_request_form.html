@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enso Agency — Invoice Request</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+  :root {
+    --bg: #F7F5F0;
+    --card: #FFFFFF;
+    --text: #1A1A1A;
+    --muted: #6B6B6B;
+    --border: #E2DFD8;
+    --accent: #1A1A1A;
+    --accent-light: #F0EDE6;
+    --green: #2D6A4F;
+    --green-light: #D8F3DC;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px 60px;
+  }
+
+  .form-wrapper {
+    width: 100%;
+    max-width: 560px;
+  }
+
+  .header {
+    margin-bottom: 36px;
+  }
+
+  .brand {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .header h1 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.15;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.5;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 32px 28px;
+    border: 1px solid var(--border);
+  }
+
+  .field {
+    margin-bottom: 22px;
+  }
+
+  .field:last-of-type {
+    margin-bottom: 0;
+  }
+
+  label {
+    display: block;
+    font-weight: 500;
+    font-size: 13.5px;
+    margin-bottom: 7px;
+    color: var(--text);
+  }
+
+  label .required {
+    color: #C0392B;
+    margin-left: 2px;
+  }
+
+  label .hint {
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 12.5px;
+    display: block;
+    margin-top: 2px;
+  }
+
+  input, textarea {
+    width: 100%;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    padding: 11px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  input:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(26,26,26,0.06);
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #B0ADA6;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+
+  .price-input-wrapper {
+    position: relative;
+  }
+
+  .price-input-wrapper .currency {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 500;
+    pointer-events: none;
+  }
+
+  .price-input-wrapper input {
+    padding-left: 28px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 26px 0;
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 13px 20px;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s;
+    margin-top: 28px;
+  }
+
+  .submit-btn:hover {
+    opacity: 0.88;
+  }
+
+  .submit-btn:active {
+    transform: scale(0.985);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Success state */
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 48px 28px;
+  }
+
+  .success-msg.show {
+    display: block;
+  }
+
+  .success-msg .check {
+    width: 56px;
+    height: 56px;
+    background: var(--green-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+  }
+
+  .success-msg .check svg {
+    width: 26px;
+    height: 26px;
+    stroke: var(--green);
+  }
+
+  .success-msg h2 {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+
+  .success-msg p {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .success-msg .reset-btn {
+    margin-top: 22px;
+    padding: 10px 24px;
+    background: transparent;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text);
+    transition: background 0.2s;
+  }
+
+  .success-msg .reset-btn:hover {
+    background: var(--accent-light);
+  }
+
+  .form-content.hidden {
+    display: none;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.7;
+  }
+
+  /* Section label */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 24px 16px 40px; }
+    .card { padding: 24px 20px; }
+    .header h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="form-wrapper">
+  <div class="header">
+    <div class="brand">Enso Agency</div>
+    <h1>Invoice Request</h1>
+    <p>Submit the details below and Alex will generate the invoice.</p>
+  </div>
+
+  <div class="card">
+    <div class="form-content" id="formContent">
+      <div class="section-label">Client Info</div>
+
+      <div class="field">
+        <label>Client Name <span class="required">*</span>
+          <span class="hint">Company or individual we're billing</span>
+        </label>
+        <input type="text" id="client" placeholder="e.g. Sony Music" required>
+      </div>
+
+      <div class="field">
+        <label>Client Email <span class="required">*</span></label>
+        <input type="email" id="clientEmail" placeholder="billing@client.com" required>
+      </div>
+
+      <div class="field">
+        <label>Client Address <span class="required">*</span></label>
+        <input type="text" id="clientAddress" placeholder="123 Main St, City, State ZIP" required>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-label">Invoice Details</div>
+
+      <div class="field">
+        <label>Item <span class="required">*</span>
+          <span class="hint">What are we billing for?</span>
+        </label>
+        <input type="text" id="item" placeholder="e.g. TikTok Sound-Seeding Campaign">
+      </div>
+
+      <div class="field">
+        <label>Description
+          <span class="hint">Additional context or notes</span>
+        </label>
+        <textarea id="description" placeholder="e.g. 30-day campaign for single release, 50 creators..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Price <span class="required">*</span></label>
+        <div class="price-input-wrapper">
+          <span class="currency">$</span>
+          <input type="number" id="price" placeholder="0.00" min="0" step="0.01" required>
+        </div>
+      </div>
+
+      <button class="submit-btn" id="submitBtn" onclick="submitForm()">Submit Invoice Request</button>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <div class="check">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <h2>Request Submitted</h2>
+      <p>Your invoice request has been logged.</p>
+      <button class="reset-btn" onclick="resetForm()">Submit Another</button>
+    </div>
+  </div>
+
+  <div class="footer">Responses are logged to the connected Google Sheet</div>
+</div>
+
+<script>
+  function submitForm() {
+    const fields = {
+      client: document.getElementById('client').value.trim(),
+      clientEmail: document.getElementById('clientEmail').value.trim(),
+      clientAddress: document.getElementById('clientAddress').value.trim(),
+      item: document.getElementById('item').value.trim(),
+      description: document.getElementById('description').value.trim(),
+      price: document.getElementById('price').value.trim()
+    };
+
+    // Validate required fields
+    if (!fields.client || !fields.clientEmail || !fields.clientAddress || !fields.item || !fields.price) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    // === GOOGLE SHEETS INTEGRATION ===
+    // Replace YOUR_GOOGLE_APPS_SCRIPT_URL with your deployed Apps Script Web App URL
+    // (See setup instructions below)
+    const SCRIPT_URL = 'https://script.google.com/a/macros/ensoagency.co/s/AKfycbwRF6_co-w5lbscyW45jyLR2WACtf2bHSXM2zHkx2tvaBVCryGevq2lNTSuaDYNCh9WJQ/exec';
+
+    if (SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL') {
+      // Demo mode — no sheet connected yet
+      setTimeout(() => {
+        document.getElementById('formContent').classList.add('hidden');
+        document.getElementById('successMsg').classList.add('show');
+        btn.disabled = false;
+        btn.textContent = 'Submit Invoice Request';
+      }, 600);
+      return;
+    }
+
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(fields)
+    })
+    .then(() => {
+      document.getElementById('formContent').classList.add('hidden');
+      document.getElementById('successMsg').classList.add('show');
+    })
+    .catch(() => {
+      alert('Something went wrong. Please try again.');
+    })
+    .finally(() => {
+      btn.disabled = false;
+      btn.textContent = 'Submit Invoice Request';
+    });
+  }
+
+  function resetForm() {
+    document.getElementById('client').value = '';
+    document.getElementById('clientEmail').value = '';
+    document.getElementById('clientAddress').value = '';
+    document.getElementById('item').value = '';
+    document.getElementById('description').value = '';
+    document.getElementById('price').value = '';
+    document.getElementById('formContent').classList.remove('hidden');
+    document.getElementById('successMsg').classList.remove('show');
+  }
+</script>
+
+</body>
+</html>
